@@ -20,11 +20,11 @@ export const addTask = async (task) => {
 }
 
 export const updateTask = async (task) => {
-    const { data } = api.put(`/taskitems/${task.id}`, task);
+    const { data } = await api.put(`/taskitems/${task.id}`, task);
     return data;
 }
 
 export const deleteTask = async (id) => {
-    const { data } = api.delete(`/taskitems/${task.id}`);
+    const { data } = await api.delete(`/taskitems/${id}`);
     return data;
 }
