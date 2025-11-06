@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { addTask, deleteTask, fetchTasks, updateTask } from '../api'
+import { addTask, deleteTask, fetchTasks, updateTask } from '../api/task'
 import {
     Dialog,
     DialogContent,
     DialogHeader,
     DialogTitle,
-    DialogTrigger,
     DialogFooter,
 } from "@/components/ui/dialog";
 import {
@@ -19,10 +18,11 @@ import {
     SelectValue
 } from '@/components/ui/select';
 import { Button } from "@/components/ui/button";
-import { Lock, LockOpen, Edit2 } from 'lucide-react';
+import { Lock, LockOpen, Edit2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
+import { Input } from '@/components/ui/input';
 
-function Dashboard() {
+const Dashboard = () => {
     const queryClient = useQueryClient();
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
@@ -53,9 +53,9 @@ function Dashboard() {
     const deleteTaskMutation = useMutation({
         mutationFn: deleteTask,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['taskitems'] }),
+            queryClient.invalidateQueries({ queryKey: ['taskitems'] });
             toast.error("Task deleted");
-        } 
+        }
     })
 
     const handleSubmit = (e) => {
@@ -124,7 +124,7 @@ function Dashboard() {
                     </DialogHeader>
 
                     <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-4">
-                        <input
+                        <Input
                             type="text"
                             placeholder="Title"
                             value={title}
@@ -132,7 +132,7 @@ function Dashboard() {
                             required
                             className="border rounded p-2"
                         />
-                        <input
+                        <Input
                             type="text"
                             placeholder="Description"
                             value={description}
@@ -163,16 +163,19 @@ function Dashboard() {
                     </form>
                 </DialogContent>
             </Dialog>
-
-            <Button
-                variant="outline"
-                className="mb-5 text-sm hover:cursor-pointer"
-                onClick={() => handleOpenActionModal(null)}
-            >
-                ADD TASK
-            </Button>
             <div className='p-5 bg-white shadow-lg rounded-lg'>
-                <p className='font-bold mb-3'>To-Do</p>
+                <div className='flex justify-between mb-5'>
+                    <p className='font-bold mb-3'>To-Do</p>
+                    <Button
+                        variant="outline"
+                        className="rounded-full hover:cursor-pointer"
+                        onClick={() => handleOpenActionModal(null)}
+                        title="Add New Task"
+                        size="icon"
+                    >
+                        <Plus />
+                    </Button>
+                </div>
                 <div className='grid grid-cols-3 gap-3 mb-3'>
                     {tasks.map((t) => (
                         <div

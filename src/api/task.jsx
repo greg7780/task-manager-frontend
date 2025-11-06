@@ -1,8 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-    baseURL: 'https://localhost:7202/api'
-});
+import api from "./axios";
 
 export const fetchTasks = async () => {
     const { data } = await api.get('/taskitems');
